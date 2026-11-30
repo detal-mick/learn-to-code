@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting 35 · My City Has Changed — B1 English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7ef; --ink:#2e3440; --muted:#667085; --card:#ffffff; --line:#e9e2d4;
+  --teal:#2f8f8a; --teal-l:#e3f2f0;
+  --coral:#d9765b; --coral-l:#fbebe5;
+  --mustard:#d39b2c; --mustard-l:#fcf2dd;
+  --plum:#7b6ba8; --plum-l:#eeeaf7;
+  --sky:#3d85b8; --sky-l:#e3eef7;
+  --leaf:#5a9a69; --leaf-l:#e5f1e8;
+  --rose:#c0607c; --rose-l:#f8e7ed;
+  --ok:#3f8f5a; --ok-l:#e3f3e8; --no:#c4534a; --no-l:#fbe7e5;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(circle at 1px 1px,#efe7d6 1px,transparent 0);background-size:22px 22px;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.2;margin:0}
+p{margin:.4em 0 .8em}
+button{font-family:inherit}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#2f8f8a 0%,#3d85b8 60%,#7b6ba8 100%);color:#fff;padding:54px 24px 64px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;opacity:.14;background:#fff}
+.hero::before{width:380px;height:380px;right:-90px;top:-120px}
+.hero::after{width:220px;height:220px;left:-60px;bottom:-110px}
+.hero-inner{max-width:1000px;margin:0 auto;position:relative;z-index:1}
+.unit-label{display:inline-block;background:var(--mustard);color:#fff;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:14px 0 8px}
+.hero p{font-size:1.15rem;max-width:640px;opacity:.95}
+.goals{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.goals span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.92rem}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.nav-links{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+.nav-links a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;font-size:.88rem;padding:6px 12px;border-radius:999px;background:#f4efe4;transition:.2s}
+.nav-links a:hover,.nav-links a.active{background:var(--teal);color:#fff}
+.score-pill{white-space:nowrap;background:var(--mustard-l);border:2px solid var(--mustard);color:#7a5510;font-weight:900;padding:5px 14px;border-radius:999px;font-size:.92rem}
+
+/* SECTIONS */
+main{padding:10px 16px 60px}
+.sec{max-width:1000px;margin:34px auto;background:var(--card);border-radius:var(--radius);box-shadow:0 6px 24px rgba(60,50,30,.07);overflow:hidden;border-top:8px solid var(--c);scroll-margin-top:70px}
+.sec-head{display:flex;align-items:center;gap:16px;padding:22px 28px;background:var(--cl);flex-wrap:wrap}
+.num{width:50px;height:50px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;display:grid;place-items:center;font-size:1.35rem;flex-shrink:0;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.sec-head h2{font-size:1.7rem;color:var(--ink)}
+.sec-head .sub{color:var(--muted);font-weight:600;font-size:.95rem}
+.skills{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.skill{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:#fff;color:var(--c);border:2px solid var(--c)}
+.sec-body{padding:24px 28px 30px}
+
+.task{margin:10px 0 30px}
+.task:last-child{margin-bottom:0}
+.task-title{display:flex;gap:10px;align-items:center;font-weight:800;font-size:1.1rem;margin-bottom:6px}
+.letter{background:var(--c);color:#fff;border-radius:8px;padding:1px 10px;font-weight:900}
+.instr{color:var(--muted);margin:0 0 14px;font-weight:600}
+
+.btn{cursor:pointer;border:none;border-radius:12px;padding:10px 18px;font-weight:800;font-size:.95rem;background:var(--c,var(--teal));color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:transform .1s,filter .2s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.btn.ghost{background:#fff;color:var(--c,var(--teal));border:2px solid var(--c,var(--teal));box-shadow:none}
+.btn.small{padding:6px 12px;font-size:.85rem;border-radius:10px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+
+.box{background:var(--cl);border-radius:16px;padding:16px 20px;margin:14px 0}
+.tip{border-left:6px solid var(--mustard);background:var(--mustard-l);border-radius:12px;padding:12px 16px;margin:14px 0}
+.tip b{color:#7a5510}
+.feedback{font-weight:800;margin-top:10px;min-height:1.4em}
+.feedback.ok{color:var(--ok)} .feedback.no{color:var(--no)}
+
+/* WARMER */
+.mystery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.mystery{background:#fff;border:2px dashed var(--c);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.mystery h3{font-size:1.1rem;font-family:'Nunito';font-weight:900;color:var(--c)}
+.mystery ol{margin:0;padding-left:20px;min-height:84px}
+.mystery li{animation:pop .3s ease}
+.mystery input{padding:8px 10px;border-radius:10px;border:2px solid var(--line);font:inherit;font-size:.95rem}
+.mystery .reveal{display:flex;align-items:center;gap:8px;font-weight:800}
+.mystery .reveal img{width:40px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.spinner{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.spin-q{flex:1;min-width:240px;background:#fff;border-radius:14px;padding:16px 20px;font-weight:800;font-size:1.15rem;border:2px solid var(--line)}
+
+/* VOCAB */
+.group-title{font-weight:900;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.group-title .suf{background:var(--c);color:#fff;border-radius:8px;padding:0 10px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.vcard{perspective:800px;height:150px;cursor:pointer}
+.vcard-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flipped .vcard-inner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;border:2px solid var(--line);background:#fff}
+.vface img{width:54px;height:36px;object-fit:cover;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.vface .country{font-weight:900;font-size:1.05rem}
+.vback{transform:rotateY(180deg);background:var(--cl);border-color:var(--c)}
+.vback .city{font-size:.9rem;color:var(--muted);font-weight:700}
+.vback .nat{font-weight:900;font-size:1.15rem;color:var(--c)}
+.say{border:none;background:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15);font-size:.9rem}
+
+/* MATCHING */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.mitem{cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;text-align:left;font-size:1rem;transition:.15s}
+.mitem:hover{border-color:var(--c)}
+.mitem.sel{border-color:var(--c);background:var(--cl)}
+.mitem.done{cursor:default;color:#fff;border-color:transparent}
+.mitem.wrong{animation:shake .35s;border-color:var(--no);background:var(--no-l)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* MCQ */
+.q{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q-text{font-weight:800;margin-bottom:10px}
+.q-text .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cl);color:var(--c);font-size:.85rem;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{cursor:pointer;border:2px solid var(--line);background:#fafafa;border-radius:10px;padding:8px 14px;font-weight:700;font-size:.95rem;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--c);background:var(--cl)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--no-l);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opts.stack{flex-direction:column}
+
+/* GAP / SELECT */
+.gap-item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.gap-item .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cl);color:var(--c);font-size:.85rem}
+.gap-item input,.gap-item select{font:inherit;font-weight:800;padding:5px 10px;border-radius:10px;border:2px dashed var(--c);background:var(--cl);color:var(--ink);min-width:120px}
+.gap-item input.right,.gap-item select.right{border:2px solid var(--ok);background:var(--ok-l)}
+.gap-item input.bad,.gap-item select.bad{border:2px solid var(--no);background:var(--no-l)}
+.gap-item .ans{color:var(--ok);font-size:.9rem;font-weight:800}
+
+/* GRAMMAR */
+.gram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.gcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.gcard h3{font-family:'Nunito';font-weight:900;font-size:1.05rem;color:var(--c);margin-bottom:8px}
+table.form{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;font-size:.98rem}
+table.form th{background:var(--c);color:#fff;text-align:left;padding:8px 12px}
+table.form td{padding:8px 12px;border-bottom:1px solid var(--line);background:#fff}
+table.form tr:nth-child(even) td{background:#fcfaf5}
+.hl{background:var(--mustard-l);color:#7a5510;border-radius:6px;padding:0 4px;font-weight:800}
+.hl2{background:var(--sky-l);color:#25628f;border-radius:6px;padding:0 4px;font-weight:800}
+.xx{color:var(--no);font-weight:800} .vv{color:var(--ok);font-weight:800}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{cursor:pointer;border:2px solid var(--c);background:#fff;color:var(--c);font-weight:900;padding:8px 18px;border-radius:999px}
+.tab.on{background:var(--c);color:#fff}
+.tabpane{display:none}.tabpane.on{display:block;animation:pop .3s}
+.intonation{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.into{border-radius:14px;padding:14px;background:#fff;border:2px solid var(--line)}
+.into .arrow{font-size:1.6rem;font-weight:900}
+.reveal-line{cursor:pointer;background:#fff;border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.reveal-line .fix{display:none;margin-top:4px}
+.reveal-line.open .fix{display:block}
+.reveal-line.open{border-style:solid;border-color:var(--c)}
+
+/* FREE PRACTICE */
+table.fsw{width:100%;border-collapse:collapse;font-size:.95rem}
+table.fsw th{background:var(--c);color:#fff;padding:8px;text-align:left}
+table.fsw td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+table.fsw input{width:100%;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px}
+table.fsw input:focus,.guess input:focus,textarea:focus,.mystery input:focus{outline:none;border-color:var(--c)}
+.hint-line{font-size:.82rem;font-weight:800;margin-top:3px;min-height:1.1em}
+.hint-line.ok{color:var(--ok)}.hint-line.no{color:var(--no)}
+.guess{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:start;margin-bottom:10px}
+.guess .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;margin-top:6px}
+.guess input{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px}
+.toggle-yn{display:flex;gap:4px}
+.toggle-yn button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer}
+.toggle-yn button.on-y{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.toggle-yn button.on-n{background:var(--no-l);border-color:var(--no);color:var(--no)}
+
+/* READING */
+.reading-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.article{background:#fffdf8;border:2px solid var(--line);border-radius:18px;padding:22px 24px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.article .blog-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--mustard));display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.3rem}
+.article h3{font-size:1.45rem;color:var(--c)}
+.article .meta{color:var(--muted);font-size:.85rem;font-weight:700}
+.article p{font-size:1.02rem}
+.tag-target{cursor:pointer;border-radius:6px;transition:.2s}
+.tag-target.found{background:var(--ok-l);color:var(--ok);font-weight:800;box-shadow:0 0 0 2px var(--ok)}
+.article.show-pp .pp{background:var(--mustard-l);border-bottom:2px solid var(--mustard)}
+.article.show-nat .nat{background:var(--sky-l);border-bottom:2px solid var(--sky)}
+.counter{font-weight:900;color:var(--c)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+
+/* SPEAKING */
+.cuecard{position:relative;background:#fff;border-radius:16px;padding:22px 26px;border:2px solid var(--c);box-shadow:8px 8px 0 var(--cl);max-width:560px}
+.cuecard .label{position:absolute;top:-14px;left:20px;background:var(--c);color:#fff;font-weight:900;padding:2px 12px;border-radius:8px;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.cuecard h3{font-family:'Nunito';font-weight:900;font-size:1.2rem;margin-bottom:8px}
+.cuecard ul{margin:4px 0 10px;padding-left:22px}
+.speak-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.timer-box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.timer{font-size:3rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--c);line-height:1.1}
+.tstate{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+.bar{height:10px;border-radius:999px;background:#eee;overflow:hidden;margin:10px 0}
+.bar > div{height:100%;width:0;background:var(--c);transition:width .9s linear}
+.phrases{display:flex;flex-wrap:wrap;gap:8px}
+.phrase{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem;cursor:pointer}
+.phrase.used{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+textarea{width:100%;font:inherit;font-size:1rem;border:2px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical;background:#fff;line-height:1.6}
+.rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--no);margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-weight:700;cursor:pointer}
+.checklist input{width:20px;height:20px;accent-color:var(--c);margin-top:3px}
+
+/* WRITING */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.plan{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px}
+.plan label{font-weight:900;color:var(--c);font-size:.92rem;display:block;margin-bottom:4px}
+.plan textarea{min-height:80px;font-size:.92rem;padding:8px 10px;border-radius:10px}
+.write-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.wc{display:flex;justify-content:space-between;font-weight:800;font-size:.9rem;margin-top:6px;color:var(--muted)}
+.auto-check{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;position:sticky;top:76px}
+.auto-check h3{font-family:'Nunito';font-weight:900;font-size:1rem;margin-bottom:8px}
+.ac{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-weight:700;font-size:.93rem;border-bottom:1px dashed var(--line)}
+.ac:last-child{border:none}
+.ac .dot{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:2px solid #ccc;display:grid;place-items:center;font-size:.75rem;color:#fff;margin-top:2px}
+.ac.on .dot{background:var(--ok);border-color:var(--ok)}
+.ac .why{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+.warn{color:var(--no);font-weight:800;font-size:.88rem;margin-top:8px}
+.model{display:none;background:#fffdf8;border:2px dashed var(--c);border-radius:16px;padding:16px 20px;margin-top:14px}
+.model.on{display:block;animation:pop .3s}
+
+.cando label{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#fff;border-radius:12px;margin-bottom:8px;border:2px solid var(--line);font-weight:700;cursor:pointer}
+.cando input{width:22px;height:22px;accent-color:var(--c)}
+footer{text-align:center;color:var(--muted);font-weight:700;padding:20px;font-size:.9rem}
+
+@media (max-width:820px){
+  .reading-wrap,.speak-grid,.write-grid{grid-template-columns:1fr}
+  .article,.auto-check{position:static;max-height:none}
+  .match{gap:8px 12px}
+  .intonation{grid-template-columns:1fr}
+  .sec-body{padding:20px 18px}
+  .sec-head{padding:18px}
+  .skills{margin-left:0}
+  table.fsw{font-size:.85rem}
+}
+@media print{nav{display:none}.sec{break-inside:avoid;box-shadow:none}}
+details summary{cursor:pointer;padding:.5rem 0} .hunt{font:inherit;color:inherit;background:transparent;border:0;border-bottom:2px dotted teal;cursor:pointer;padding:0} textarea{width:100%;margin:.4rem 0 1rem} #essay{min-height:240px} .article p{line-height:1.8} </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="unit-label">Meeting 35 · B1 Intermediate</span>
+    <h1>My City Has Changed</h1>
+    <p>Tell the story of a street you remember. Describe what it used to be like, what people would do there, and how it feels today.</p>
+    <div class="goals">
+      <span>🏘️ City life</span>
+      <span>📷 Past states</span>
+      <span>🚲 Past habits</span>
+      <span>📖 Reading · 🗣️ Speaking · ✍️ Writing</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-links" id="navLinks">
+      <a href="#warmer">1 Warmer</a>
+      <a href="#vocab">2 Vocabulary</a>
+      <a href="#vpractice">3 Vocab practice</a>
+      <a href="#grammar">4 Grammar</a>
+      <a href="#gp1">5 Practice 1</a>
+      <a href="#gp2">6 Practice 2</a>
+      <a href="#reading">7 Reading</a>
+      <a href="#speaking">8 Speaking</a>
+      <a href="#writing">9 Writing</a>
+    </div>
+    <div class="score-pill" id="scorePill">⭐ 0 / 0</div>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1 WARMER -->
+<section class="sec" id="warmer" style="--c:var(--coral);--cl:var(--coral-l)">
+  <div class="sec-head">
+    <div class="num">1</div>
+    <div><h2>Warmer</h2><div class="sub">Mystery places</div></div>
+    <div class="skills"><span class="skill">Speaking</span></div>
+  </div>
+  <div class="sec-body">
+    <div class="task">
+      <div class="task-title"><span class="letter">A</span> Guess the place</div>
+      <p class="instr">Read the first clue and guess. If you need help, open another clue. The fewer clues you use, the more points you get: 3, 2 or 1.</p>
+      <div class="mystery-grid" id="mysteryGrid"></div>
+    </div>
+    <div class="task">
+      <div class="task-title"><span class="letter">B</span> Talk with a partner</div>
+      <p class="instr">Spin for a question. Talk about it with your partner for one minute, then spin again.</p>
+      <div class="spinner">
+        <div class="spin-q" id="spinQ">Press “Spin” to get a question!</div>
+        <button class="btn" id="spinBtn">🎲 Spin</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="vocab" style="--c:var(--teal);--cl:var(--teal-l)">
+  <div class="sec-head">
+    <div class="num">2</div>
+    <div><h2>Vocabulary</h2><div class="sub">Words for city life</div></div>
+    <div class="skills"><span class="skill">Vocabulary</span><span class="skill">Pronunciation</span></div>
+  </div>
+  <div class="sec-body"><p>Open each card. Say the word, then use it to describe a place you know.</p><button class="btn small" id="flipAll">Open all cards</button> <div class="vgrid"><div class="box"><details><summary><b>neighborhood</b></summary><p>the area around your home · lingkungan sekitar</p><i>Our neighborhood used to be quiet.</i></details><button class="btn small ghost listen" data-word="neighborhood">🔊 Listen</button></div><div class="box"><details><summary><b>open space</b></summary><p>land without buildings · lahan terbuka</p><i>There used to be an open space behind the school.</i></details><button class="btn small ghost listen" data-word="open space">🔊 Listen</button></div><div class="box"><details><summary><b>playground</b></summary><p>a place where children play on swings or slides · tempat bermain</p><i>We would meet at the playground after lunch.</i></details><button class="btn small ghost listen" data-word="playground">🔊 Listen</button></div><div class="box"><details><summary><b>street market</b></summary><p>a group of outdoor stalls selling goods · pasar pinggir jalan</p><i>My aunt used to sell fruit at the street market.</i></details><button class="btn small ghost listen" data-word="street market">🔊 Listen</button></div><div class="box"><details><summary><b>sidewalk</b></summary><p>the path beside a road for people on foot · trotoar</p><i>We would draw pictures on the sidewalk.</i></details><button class="btn small ghost listen" data-word="sidewalk">🔊 Listen</button></div><div class="box"><details><summary><b>public transport</b></summary><p>buses and trains that everyone can use · transportasi umum</p><i>Public transport used to be slow here.</i></details><button class="btn small ghost listen" data-word="public transport">🔊 Listen</button></div><div class="box"><details><summary><b>traffic jam</b></summary><p>a long line of vehicles moving very slowly or standing still · kemacetan</p><i>There was a traffic jam outside the school yesterday.</i></details><button class="btn small ghost listen" data-word="traffic jam">🔊 Listen</button></div><div class="box"><details><summary><b>crowded</b></summary><p>full of people · ramai dan penuh orang</p><i>The square gets crowded at lunchtime.</i></details><button class="btn small ghost listen" data-word="crowded">🔊 Listen</button></div></div></div></section>
+<section class="sec" id="vpractice" style="--c:var(--sky);--cl:var(--sky-l)">
+  <div class="sec-head">
+    <div class="num">3</div>
+    <div><h2>Vocabulary practice</h2><div class="sub">Meaning and context</div></div>
+    <div class="skills"><span class="skill">Vocabulary</span><span class="skill">Reading</span></div>
+  </div>
+  <div class="sec-body"><div class="task"><h3>A · Match each word to its definition</h3><div id="match1"></div><div class="feedback" id="match1Fb"></div><button class="btn small" id="retryMatch">Try again</button> </div><div class="task"><h3>B · Complete the memories</h3>Use words from the cards.<div id="words"></div><div class="feedback" id="wordsFb"></div><button class="btn small" id="checkWords">Check</button> <button class="btn small" id="showWords">Show answers</button> </div></div></section>
+<section class="sec" id="grammar" style="--c:var(--plum);--cl:var(--plum-l)">
+  <div class="sec-head">
+    <div class="num">4</div>
+    <div><h2>Grammar</h2><div class="sub">Used to and would</div></div>
+    <div class="skills"><span class="skill">Grammar</span></div>
+  </div>
+  <div class="sec-body"><div class="task"><h3>A · What was the street like?</h3><p><b>Used to + base verb</b> describes a past state or a repeated action. It often suggests that things have changed.</p><p><b>State</b> · Our family <b>used to own</b> the corner shop. There <b>used to be</b> a tree outside.</p><p><b>Habit</b> · We <b>used to buy</b> bread there every Sunday.</p><p><b>Ask</b> · Did you <b>use to</b> live nearby? <br><b>Answer</b> · No, I didn’t <b>use to</b> live here.</p></div><div class="task"><h3>B · What happened again and again?</h3><p><b>Would + base verb</b> describes a repeated past action. Establish the past time first.</p><p>When I was little, my dad <b>would buy</b> two rolls every Sunday. I <b>would carry</b> them home.</p><p>For this meaning, use <b>used to</b> for states such as owning a shop, knowing someone, or being quiet. For repeated actions in a past context, <b>used to</b> and <b>would</b> can both work.</p></div><div class="task"><h3>C · Spot the mistake</h3><details><summary>“There would be a playground here.” The speaker means it existed here for many years. How do you express that?</summary><p>There <b>used to be</b> a playground here. Its existence was a state.</p></details><details><summary>“Did you used to play there?”</summary><p>Did you <b>use to</b> play there? After did, use the base form.</p></details></div></div></section>
+<section class="sec" id="gp1" style="--c:var(--leaf);--cl:var(--leaf-l)">
+  <div class="sec-head">
+    <div class="num">5</div>
+    <div><h2>Grammar practice 1</h2><div class="sub">Controlled practice</div></div>
+    <div class="skills"><span class="skill">Grammar</span><span class="skill">Writing</span></div>
+  </div>
+  <div class="sec-body"><div class="task"><h3>A · Which forms fit?</h3><p>Choose all the forms that work by selecting the complete answer.</p><div id="forms"></div><div class="feedback" id="formsFb"></div></div><div class="task"><h3>B · Repair the missing words</h3><div id="repair"></div><div class="feedback" id="repairFb"></div><button class="btn small" id="checkRepair">Check</button> <button class="btn small" id="showRepair">Show answers</button> </div><div class="task"><h3>C · Put the interview in order</h3>Click each line in order, then read it aloud.<div id="orderC"></div></div></div></section>
+<section class="sec" id="gp2" style="--c:var(--mustard);--cl:var(--mustard-l)">
+  <div class="sec-head">
+    <div class="num">6</div>
+    <div><h2>Grammar practice 2</h2><div class="sub">Interview a longtime resident</div></div>
+    <div class="skills"><span class="skill">Speaking</span><span class="skill">Writing</span></div>
+  </div>
+  <div class="sec-body"><div class="task"><h3>A · Interview your teacher</h3>Your teacher plays a resident who remembers this street ten years ago. Find out about a place, a weekly habit, and one change. Ask one extra question of your own.<label for="memory">What did the street use to look like?</label><textarea id="memory" rows="3"></textarea><label for="habit">Where did people use to meet? What would they do there?</label><textarea id="habit" rows="3"></textarea><label for="change">What is different today?</label><textarea id="change" rows="3"></textarea></div><div class="task"><h3>B · Guess, check, report</h3>Guess one more detail: “Did children use to play outside?” Check with the resident. Report two things you learned using used to and would.<label for="report">My two discoveries</label><textarea id="report" rows="3"></textarea></div></div></section>
+<section class="sec" id="reading" style="--c:var(--rose);--cl:var(--rose-l)">
+  <div class="sec-head">
+    <div class="num">7</div>
+    <div><h2>Reading</h2><div class="sub">A neighborhood blog</div></div>
+    <div class="skills"><span class="skill">Reading</span></div>
+  </div>
+  <div class="sec-body"><div class="task"><h3>The Street I Grew Up On</h3><p>Read once. What does Rafi discover that the old photograph cannot show?</p><article class="article"><p>Last Sunday, I took my little cousin Rafi to the street where I grew up. He had a school project about changes in our city, and he wanted a picture of the oldest thing on the street. I brought an old photo in my pocket. In it, my brother and I were sitting on a low wall, eating something from a paper bag. I was sure I could find that wall again.</p><p>Our neighborhood <button class="hunt" data-key="0">used to be quiet</button>. There used to be an open space between our house and a small street market. It had one tree and a long wooden bench. Nobody called it a playground, but that was exactly what it was to us. After school, my brother and I <button class="hunt" data-key="1">would put our bags on the bench</button> and race to the tree. He always won until I learned to tie my shoes properly.</p><p>On Saturday mornings, my father <button class="hunt" data-key="2">would take us to the market</button>. We <button class="hunt" data-key="3">used to buy warm banana cakes</button> from a woman called Ibu Sari. She knew which cakes had the most banana in them. When business was slow, she would sit on the low wall and teach us songs. In the old photo, you can just see one of her hands holding the paper bag open for us.</p><p>Rafi and I got off the bus near my old house. Public transport is better now, and the journey only took twenty minutes. But the first thing we saw was a traffic jam. A delivery van was trying to turn around while three drivers waited behind it. We followed the new sidewalk past a row of shops. I counted the doors twice. The wall, the bench and even the tree were gone.</p><p>We stopped at a small bakery to ask for directions. The woman behind the counter looked at my photo, then turned it over. My father had written a date on the back. “That was my first year at the market,” she said. It was Ibu Sari! She showed us a blue tin by the window. Inside were the same banana cakes, still wrapped in paper. Rafi bought two with his own money.</p><p>We sat outside the bakery. The street was crowded, and I missed the freedom of running across the open space. Rafi pointed out that our grandmother could now come here by bus and walk safely along the sidewalk. I had been so busy looking for what was missing that I had hardly noticed what was better.</p><p>On the way home, I asked Rafi what he was going to do about his project. He showed me a picture of Ibu Sari placing a cake in my hand. “I know the cake is new,” he said. “But how long have people been doing this?” Under the picture he wrote, “A Saturday habit on a Sunday afternoon.” I sent a copy to my brother. A minute later, he called to ask if there were any cakes left.</p></article></div><div class="task"><h3>A · True, False or Not Given?</h3><div id="truth"></div><div class="feedback" id="truthFb"></div></div><div class="task"><h3>B · Read between the lines</h3><div id="meaning"></div><div class="feedback" id="meaningFb"></div></div><div class="task"><h3>C · Grammar hunt</h3>Click the four underlined phrases in the story. Before you click, decide whether each describes a state or a habit.<p id="huntStatus" aria-live="polite">0 / 4 found</p></div></div></section>
+<section class="sec" id="speaking" style="--c:var(--coral);--cl:var(--coral-l)">
+  <div class="sec-head">
+    <div class="num">8</div>
+    <div><h2>Speaking</h2><div class="sub">Monologue with a cue card · IELTS Part 2 style</div></div>
+    <div class="skills"><span class="skill">Speaking</span></div>
+  </div>
+  <div class="sec-body">
+    <div class="speak-grid">
+      <div>
+        <div class="cuecard">
+          <span class="label">Cue card</span>
+          <h3>Describe a street or neighborhood that has changed.</h3><ul><li>Where is it? What did it use to be like?</li><li>What would people do there regularly?</li><li>What is it like now?</li></ul><b>Explain which change matters most to you and why.</b></div>
+        </div>
+        <p class="instr" style="margin-top:18px">You have <b>1 minute</b> to prepare. You can make notes. Then talk for <b>1–2 minutes</b>. You can use your own memories or the resident’s story.</p>
+        <label style="font-weight:900;color:var(--coral)">📝 My notes (key words only)</label>
+        <textarea id="speakNotes" rows="5" placeholder="e.g. old market – quiet – Saturdays – new bus stop…"></textarea>
+      </div>
+      <div>
+        <div class="timer-box">
+          <div class="tstate" id="tState">Ready</div>
+          <div class="timer" id="tDisplay">1:00</div>
+          <div class="bar"><div id="tBar"></div></div>
+          <div class="btn-row" style="justify-content:center;margin-top:8px">
+            <button class="btn small" id="tPrep">⏱ Prepare (1 min)</button>
+            <button class="btn small" id="tTalk" style="--c:var(--teal)">🗣 Talk (2 min)</button>
+            <button class="btn small ghost" id="tStop">■ Stop</button>
+          </div>
+        </div>
+        <div class="timer-box" style="margin-top:14px">
+          <div class="tstate">Record yourself (optional)</div>
+          <div class="btn-row" style="justify-content:center">
+            <button class="btn small" id="recBtn" style="--c:var(--rose)">● Record</button>
+          </div>
+          <div id="recStatus" style="font-weight:800;margin-top:8px;font-size:.9rem;color:var(--muted)"></div>
+          <audio id="recAudio" controls style="width:100%;margin-top:8px;display:none"></audio>
+        </div>
+      </div>
+    </div>
+
+    <div class="task" style="margin-top:24px">
+      <div class="task-title"><span class="letter">💬</span> Useful language</div>
+      <p class="instr">Click a phrase after you use it in your talk.</p>
+      <div class="phrases" id="phrases"></div>
+    </div>
+
+    <div class="task">
+      <h3>Listener’s job</h3><p>Ask for one detail about the past and one opinion about the change.</p></div><div class="task checklist"><h3>Self-check</h3><label><input type="checkbox"> I described a past state with used to.</label><label><input type="checkbox"> I introduced a past time before using would for a habit.</label><label><input type="checkbox"> I used at least three city words.</label><label><input type="checkbox"> I explained how I feel about the change.</label></div><h3>Discuss</h3><p>Which part of your neighborhood should stay the same? Who benefits most from the changes?</p></div></section><section class="sec" id="writing" style="--c:var(--teal);--cl:var(--teal-l)">
+  <div class="sec-head">
+    <div class="num">9</div>
+    <div><h2>Writing</h2><div class="sub">A neighborhood blog</div></div>
+    <div class="skills"><span class="skill">Writing</span></div>
+  </div>
+  <div class="sec-body"><div class="task"><h3>My Neighborhood: Then and Now</h3>Write 100–130 words. Describe a past state, a repeated action, and one change. Use at least three target words. Finish with your opinion.<label for="p1">The place then</label><textarea id="p1" rows="3"></textarea><label for="p2">A habit or memory</label><textarea id="p2" rows="3"></textarea><label for="p3">The place now and my opinion</label><textarea id="p3" rows="3"></textarea><button class="btn small" id="plan">Add plan to draft</button> </div><div class="task"><h3>Write and review</h3><label for="essay">My draft</label><textarea id="essay" rows="3"></textarea><div id="feedbackDraft" aria-live="polite"></div><p>Your draft saves in this browser when local storage is available. Check the meaning of each grammar choice with your teacher.</p><button class="btn small" id="copyBtn">Copy text</button> <button class="btn small" id="dlBtn">Download .txt</button> <details><summary>Read a model</summary><p>Our neighborhood used to have a small playground behind the school. There was an old bench under a tree. My grandfather liked sitting there because he could see both the gate and the slide.</p><p>When I was little, my sister and I would run to that bench after school. On Fridays, Grandpa would bring a bag of oranges and cut them into pieces for us.</p><p>Today a bus station stands on that corner. Public transport is much better, and Grandpa can visit us on his own. I am glad he can come more often, but I still miss those afternoons under the tree.</p></details><p>Teacher review: underline one clear memory and suggest one detail to add.</p></div></div></section>
+<section class="sec" id="cando" style="--c:var(--plum);--cl:var(--plum-l)">
+  <div class="sec-head">
+    <div class="num">★</div>
+    <div><h2>What can you do now?</h2><div class="sub">My progress</div></div>
+  </div>
+  <div class="sec-body"><div class="checklist"><label><input type="checkbox"> I can describe a past state.</label><label><input type="checkbox"> I can tell a past habit using either form.</label><label><input type="checkbox"> I can describe my neighborhood for one minute.</label><label><input type="checkbox"> I can write a short then-and-now blog.</label></div><p id="finalScore"></p></div></section>
+</main><footer>Meeting 35 · My City Has Changed · B1 English</footer><script>
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[?.!,]/g, '').replace(/\s+/g, ' ').trim();
+const scores = {};
+function setScore(id, got, total) { scores[id] = { got, total }; updateScore(); }
+function updateScore() {
+  let g = 0, t = 0; Object.values(scores).forEach(s => { g += s.got; t += s.total; });
+  $('#scorePill').textContent = `⭐ ${g} / ${t}`;
+  const f = $('#finalScore'); if (f && t) f.textContent = `Your score in the auto-checked tasks: ${g} / ${t} ⭐`;
+}
+
+let voice = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => v.lang === 'en-GB') || vs.find(v => v.lang && v.lang.startsWith('en')) || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(t) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.rate = .9; if (voice) u.voice = voice; u.lang = 'en-GB';
+  speechSynthesis.speak(u);
+}
+const mysteries = [
+  {
+    "name": "a playground",
+    "accept": [
+      "playground",
+      "a playground"
+    ],
+    "clues": [
+      "Children meet me after school.",
+      "You can climb and slide here.",
+      "You can sit on my swings."
+    ]
+  },
+  {
+    "name": "a street market",
+    "accept": [
+      "market",
+      "street market",
+      "a street market",
+      "a market"
+    ],
+    "clues": [
+      "People arrive early to set up.",
+      "Shoppers carry bags between stalls.",
+      "My sellers work outdoors along a road."
+    ]
+  }
+];
+const myGrid = $('#mysteryGrid');
+mysteries.forEach((m, i) => {
+  const el = document.createElement('div'); el.className = 'mystery';
+  el.innerHTML = `<h3>Mystery place ${i + 1}</h3><ol></ol>
+    <input type="text" placeholder="Your guess…" aria-label="Guess">
+    <div class="btn-row" style="margin-top:0"><button class="btn small">Guess</button><button class="btn small ghost">Next clue</button></div>
+    <div class="feedback"></div>`;
+  myGrid.appendChild(el);
+  const ol = el.querySelector('ol'), inp = el.querySelector('input'), [gBtn, nBtn] = el.querySelectorAll('button'), fb = el.querySelector('.feedback');
+  let shown = 0, done = false;
+  const addClue = () => { if (shown < 3) { const li = document.createElement('li'); li.textContent = m.clues[shown++]; ol.appendChild(li); } if (shown >= 3) nBtn.disabled = true; };
+  addClue();
+  const finish = (pts) => {
+    done = true; inp.disabled = true; gBtn.disabled = true; nBtn.disabled = true;
+    while (shown < 3) addClue();
+    fb.className = 'feedback ' + (pts ? 'ok' : 'no');
+    fb.innerHTML = `<span class="reveal">${pts ? `Yes! It's ${m.name}. +${pts}` : `It's ${m.name}.`}</span>`;
+    setScore('mys' + i, pts, 3);
+  };
+  nBtn.onclick = () => { if (!done) addClue(); };
+  const guess = () => {
+    if (done || !inp.value.trim()) return;
+    if (m.accept.includes(norm(inp.value))) finish(4 - shown);
+    else if (shown < 3) { fb.className = 'feedback no'; fb.textContent = 'Not quite. Here\'s another clue!'; addClue(); inp.select(); }
+    else finish(0);
+  };
+  gBtn.onclick = guess; inp.addEventListener('keydown', e => { if (e.key === 'Enter') guess(); });
+  setScore('mys' + i, 0, 3);
+});
+const warmQs = [
+  "What place near your home looks different now?",
+  "Where did you play when you were little?",
+  "What do older people remember about your street?"
+];
+let wqIdx = -1;
+$('#spinBtn').onclick = () => {
+  let n; do { n = Math.floor(Math.random() * warmQs.length); } while (n === wqIdx && warmQs.length > 1);
+  wqIdx = n; const q = $('#spinQ'); q.style.animation = 'none'; q.offsetHeight; q.style.animation = 'pop .35s'; q.textContent = warmQs[n];
+};
+const pairColors = ['#2f8f8a', '#d9765b', '#7b6ba8', '#d39b2c', '#3d85b8', '#5a9a69', '#c0607c', '#8a6d4b'];
+function buildMatch(id, pairs, fbId) {
+  const box = $('#' + id); box.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className = 'match';
+  const L = document.createElement('div'), R = document.createElement('div'); L.className = R.className = 'col';
+  wrap.append(L, R); box.appendChild(wrap);
+  let sel = null, matched = 0, firstTry = 0; const missed = new Set();
+  shuffle(pairs.map((p, i) => [p[0], i])).forEach(([t, i]) => { const b = document.createElement('button'); b.className = 'mitem'; b.textContent = t; b.dataset.i = i; L.appendChild(b); });
+  shuffle(pairs.map((p, i) => [p[1], i])).forEach(([t, i]) => { const b = document.createElement('button'); b.className = 'mitem'; b.textContent = t; b.dataset.i = i; R.appendChild(b); });
+  setScore(id, 0, pairs.length); $('#' + fbId).textContent = '';
+  L.addEventListener('click', e => {
+    const b = e.target.closest('.mitem'); if (!b || b.classList.contains('done')) return;
+    L.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b;
+  });
+  R.addEventListener('click', e => {
+    const b = e.target.closest('.mitem'); if (!b || b.classList.contains('done')) return;
+    if (!sel) { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 400); return; }
+    if (b.dataset.i === sel.dataset.i) {
+      const col = pairColors[matched % pairColors.length];
+      [b, sel].forEach(x => { x.classList.remove('sel'); x.classList.add('done'); x.style.background = col; });
+      if (!missed.has(sel.dataset.i)) firstTry++;
+      matched++; sel = null; setScore(id, firstTry, pairs.length);
+      if (matched === pairs.length) { const fb = $('#' + fbId); fb.className = 'feedback ok'; fb.textContent = `Well done! ${firstTry}/${pairs.length} correct on the first try.`; }
+    } else {
+      missed.add(sel.dataset.i); b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 400);
+    }
+  });
+}
+function buildGaps(boxId, items, scoreId) {
+  const box = $('#' + boxId); box.innerHTML = '';
+  items.forEach((it, i) => {
+    const d = document.createElement('div'); d.className = 'gap-item';
+    const [a, b] = it.q.split('___');
+    d.innerHTML = `<span class="n">${i + 1}</span><span>${a}</span><input type="text" autocomplete="off" spellcheck="false" style="width:${it.w || 150}px"><span>${b || ''}</span><span class="ans"></span>`;
+    box.appendChild(d);
+  });
+  setScore(scoreId, 0, items.length);
+  return {
+    check(fbId, caseSensitive) {
+      let c = 0;
+      box.querySelectorAll('.gap-item').forEach((d, i) => {
+        const inp = d.querySelector('input'); const v = inp.value.trim().replace(/[’]/g, "'").replace(/\?$/, '').replace(/\s+/g, ' ');
+        const ok = items[i].a.some(ans => caseSensitive ? v === ans : norm(v) === norm(ans));
+        inp.classList.toggle('right', ok); inp.classList.toggle('bad', !ok && v !== '');
+        if (ok) c++;
+        if (caseSensitive && !ok && items[i].a.some(ans => norm(v) === norm(ans))) d.querySelector('.ans').textContent = 'Capital letter!';
+        else d.querySelector('.ans').textContent = '';
+      });
+      setScore(scoreId, c, items.length);
+      const fb = $('#' + fbId); fb.className = 'feedback ' + (c === items.length ? 'ok' : 'no');
+      fb.textContent = c === items.length ? `Perfect! ${c}/${items.length} 🎉` : `${c}/${items.length} correct. Fix the red ones and check again.`;
+    },
+    show() { box.querySelectorAll('.gap-item').forEach((d, i) => { d.querySelector('.ans').textContent = '→ ' + items[i].a[0]; }); }
+  };
+}
+function buildMCQ(boxId, items, scoreId, fbId, opts = {}) {
+  const box = $('#' + boxId); let answered = 0, correct = 0;
+  setScore(scoreId, 0, items.length);
+  items.forEach((it, i) => {
+    const d = document.createElement('div'); d.className = 'q';
+    d.innerHTML = `<div class="q-text"><span class="n">${i + 1}</span>${it.q}</div><div class="opts ${opts.stack ? 'stack' : ''}"></div>`;
+    const o = d.querySelector('.opts');
+    const order = opts.noShuffle ? it.o.map((t, k) => [t, k]) : shuffle(it.o.map((t, k) => [t, k]));
+    order.forEach(([t, k]) => {
+      const b = document.createElement('button'); b.className = 'opt'; b.textContent = t;
+      b.onclick = () => {
+        o.querySelectorAll('.opt').forEach(x => x.disabled = true);
+        if (k === it.c) { b.classList.add('right'); correct++; }
+        else { b.classList.add('bad'); o.querySelectorAll('.opt').forEach(x => { if (x.textContent === it.o[it.c]) x.classList.add('right'); }); }
+        answered++; setScore(scoreId, correct, items.length);
+        if (answered === items.length) { const fb = $('#' + fbId); fb.className = 'feedback ' + (correct === items.length ? 'ok' : 'no'); fb.textContent = `You got ${correct} / ${items.length}.`; }
+      };
+      o.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+}
+const pairs = [
+  [
+    "neighborhood",
+    "the area around your home"
+  ],
+  [
+    "open space",
+    "land without buildings"
+  ],
+  [
+    "playground",
+    "a place where children play on swings or slides"
+  ],
+  [
+    "street market",
+    "a group of outdoor stalls selling goods"
+  ],
+  [
+    "sidewalk",
+    "the path beside a road for people on foot"
+  ],
+  [
+    "public transport",
+    "buses and trains that everyone can use"
+  ],
+  [
+    "traffic jam",
+    "a long line of vehicles moving very slowly or standing still"
+  ],
+  [
+    "crowded",
+    "full of people"
+  ]
+];
+
+document.querySelectorAll('.listen').forEach(b => b.onclick = () => speak(b.dataset.word));
+const cards = [...document.querySelectorAll('#vocab details')];
+$('#flipAll').onclick = () => {
+  const open = cards.some(card => !card.open);
+  cards.forEach(card => card.open = open);
+  $('#flipAll').textContent = open ? 'Close all cards' : 'Open all cards';
+};
+function resetMatch() {
+  $('#match1Fb').textContent = '';
+  buildMatch('match1', pairs, 'match1Fb');
+}
+$('#retryMatch').onclick = resetMatch;
+resetMatch();
+const wordsItems = [
+  {
+    "q": "The ___ had swings and a slide.",
+    "a": [
+      "playground"
+    ]
+  },
+  {
+    "q": "We walked on the ___ beside the road.",
+    "a": [
+      "sidewalk"
+    ]
+  },
+  {
+    "q": "The bus was so ___ that nobody could sit down.",
+    "a": [
+      "crowded"
+    ]
+  },
+  {
+    "q": "A ___ kept our car in the same spot for ten minutes.",
+    "a": [
+      "traffic jam"
+    ]
+  },
+  {
+    "q": "Buses and trains are forms of ___.",
+    "a": [
+      "public transport"
+    ]
+  }
+];
+const wordsTask = buildGaps('words', wordsItems, 'words');
+$('#checkWords').onclick = () => wordsTask.check('wordsFb', false);
+$('#showWords').onclick = () => wordsTask.show();
+const formsItems = [
+  {
+    "q": "Our family ___ own that shop for years. (ownership)",
+    "o": [
+      "used to only",
+      "would only",
+      "both used to and would"
+    ],
+    "c": 0
+  },
+  {
+    "q": "Back then, we ___ cycle to the market every Friday.",
+    "o": [
+      "used to only",
+      "would only",
+      "both used to and would"
+    ],
+    "c": 2
+  },
+  {
+    "q": "There ___ be an open space here. (a place that existed)",
+    "o": [
+      "used to only",
+      "would only",
+      "both used to and would"
+    ],
+    "c": 0
+  },
+  {
+    "q": "When we were little, Dad ___ buy us cakes on Saturdays.",
+    "o": [
+      "used to only",
+      "would only",
+      "both used to and would"
+    ],
+    "c": 2
+  },
+  {
+    "q": "I ___ know everyone on this street. (a lasting state)",
+    "o": [
+      "used to only",
+      "would only",
+      "both used to and would"
+    ],
+    "c": 0
+  }
+];
+buildMCQ('forms', formsItems, 'forms', 'formsFb');
+const repairItems = [
+  {
+    "q": "Did you used to walk here? → Did you ___ walk here?",
+    "a": [
+      "use to"
+    ]
+  },
+  {
+    "q": "We would played there every Friday. → We would ___ there every Friday.",
+    "a": [
+      "play"
+    ]
+  },
+  {
+    "q": "The house would belong to my aunt. → The house ___ belong to my aunt.",
+    "a": [
+      "used to"
+    ]
+  }
+];
+const repairTask = buildGaps('repair', repairItems, 'repair');
+$('#checkRepair').onclick = () => repairTask.check('repairFb', false);
+$('#showRepair').onclick = () => repairTask.show();
+const dialogue = [
+  "A: What did this corner use to look like?",
+  "B: There used to be a little market here.",
+  "A: What would you buy at that market?",
+  "B: On Saturdays, I would buy banana cakes.",
+  "A: Do you still buy those cakes?",
+  "B: Yes, but now I get them from the bakery."
+];
+function buildOrder() {
+  const box = $('#orderC'); box.innerHTML = '';
+  const target = document.createElement('div'); const pool = document.createElement('div');
+  pool.className = 'opts stack'; target.style.marginBottom = '12px';
+  const fb = document.createElement('div'); fb.className = 'feedback';
+  let step = 0, mistakes = 0;
+  setScore('order', 0, 1);
+  shuffle(dialogue.map((t, i) => [t, i])).forEach(([t, i]) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = t;
+    b.onclick = () => {
+      if (i === step) {
+        const line = document.createElement('div'); line.className = 'gap-item'; line.style.borderColor = 'var(--ok)'; line.style.background = 'var(--ok-l)';
+        line.innerHTML = `<span class="n">${step + 1}</span>${t}`; target.appendChild(line); b.remove(); step++;
+        if (step === dialogue.length) { setScore('order', mistakes === 0 ? 1 : 0, 1); fb.className = 'feedback ok'; fb.textContent = mistakes ? `Done! (${mistakes} wrong click${mistakes > 1 ? 's' : ''}) Now read it aloud with a partner.` : 'Perfect order! Now read it aloud with a partner. 🎉'; }
+      } else { mistakes++; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 500); }
+    };
+    pool.appendChild(b);
+  });
+  const rb = document.createElement('button'); rb.className = 'btn ghost small'; rb.textContent = '↻ Start again'; rb.onclick = buildOrder;
+  const row = document.createElement('div'); row.className = 'btn-row'; row.appendChild(rb);
+  box.append(target, pool, fb, row);
+}
+buildOrder();
+const truthItems = [
+  {
+    "q": "The writer brought an old photograph.",
+    "o": [
+      "True",
+      "False",
+      "Not Given"
+    ],
+    "c": 0
+  },
+  {
+    "q": "The bench was still beside the tree on Sunday.",
+    "o": [
+      "True",
+      "False",
+      "Not Given"
+    ],
+    "c": 1
+  },
+  {
+    "q": "Rafi paid for the cakes himself.",
+    "o": [
+      "True",
+      "False",
+      "Not Given"
+    ],
+    "c": 0
+  },
+  {
+    "q": "Ibu Sari owns the bakery building.",
+    "o": [
+      "True",
+      "False",
+      "Not Given"
+    ],
+    "c": 2
+  }
+];
+buildMCQ('truth', truthItems, 'truth', 'truthFb');
+const meaningItems = [
+  {
+    "q": "Why did the writer count the doors twice?",
+    "o": [
+      "The familiar places had disappeared.",
+      "Rafi asked for the number of shops.",
+      "The bus stopped too soon."
+    ],
+    "c": 0
+  },
+  {
+    "q": "What changes the writer’s view of the new sidewalk?",
+    "o": [
+      "Rafi explains how it helps their grandmother.",
+      "A driver offers them a ride.",
+      "They find the old bench."
+    ],
+    "c": 0
+  },
+  {
+    "q": "What is special about Rafi’s photo?",
+    "o": [
+      "It shows how a small tradition continues.",
+      "It shows the oldest wall.",
+      "It proves the market is still open."
+    ],
+    "c": 0
+  }
+];
+buildMCQ('meaning', meaningItems, 'meaning', 'meaningFb');
+let tInt = null;
+function fmt(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+function runTimer(total, label, color) {
+  clearInterval(tInt); let left = total;
+  const disp = $('#tDisplay'), bar = $('#tBar'), st = $('#tState');
+  st.textContent = label; disp.textContent = fmt(left); disp.style.color = color; bar.style.background = color; bar.style.width = '0%';
+  tInt = setInterval(() => {
+    left--; disp.textContent = fmt(Math.max(left, 0)); bar.style.width = ((total - left) / total * 100) + '%';
+    if (label === 'Talking' && total - left === 60) st.textContent = 'Talking · 1 minute done 👍';
+    if (left <= 0) { clearInterval(tInt); st.textContent = label === 'Preparing' ? 'Time to talk! Press “Talk”' : 'Time\'s up! Well done 🎉'; }
+  }, 1000);
+}
+$('#tPrep').onclick = () => runTimer(60, 'Preparing', 'var(--coral)');
+$('#tTalk').onclick = () => runTimer(120, 'Talking', 'var(--teal)');
+$('#tStop').onclick = () => { clearInterval(tInt); $('#tState').textContent = 'Stopped'; };
+
+(function () {
+  let rec = null, chunks = [], stream = null;
+  const btn = $('#recBtn'), st = $('#recStatus'), au = $('#recAudio');
+  btn.onclick = async () => {
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { st.textContent = 'Recording is not supported in this browser.'; return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      rec = new MediaRecorder(stream); chunks = [];
+      rec.ondataavailable = e => chunks.push(e.data);
+      rec.onstop = () => {
+        const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+        au.src = URL.createObjectURL(blob); au.style.display = 'block';
+        st.textContent = 'Listen to your talk. What can you improve?'; btn.textContent = '● Record again';
+        stream.getTracks().forEach(t => t.stop());
+      };
+      rec.start(); btn.textContent = '■ Stop recording'; st.innerHTML = '<span class="rec-dot"></span>Recording…';
+    } catch (e) { st.textContent = 'Microphone not available. Check permissions (the page must use https).'; }
+  };
+})();
+const phrases = [
+  "There used to be…",
+  "When I was little…",
+  "Every Saturday we would…",
+  "These days…",
+  "What I miss most is…"
+];
+phrases.forEach(p => { const b = document.createElement('button'); b.className = 'phrase'; b.textContent = p; b.onclick = () => b.classList.toggle('used'); $('#phrases').appendChild(b); });
+
+const found = new Set();
+document.querySelectorAll('.hunt').forEach(b => b.onclick = () => {
+  found.add(b.dataset.key);
+  b.style.background = '#fff1a6';
+  const reason = b.dataset.key === '0' ? 'State: quiet describes the area.' : 'Habit: an action repeated in the past.';
+  $('#huntStatus').textContent = found.size + ' / 4 found · ' + reason;
+  b.title = reason;
+});
+const essay = $('#essay');
+function analyseEssay() {
+  const draft = essay.value.trim();
+  const words = draft ? draft.split(/\s+/).length : 0;
+  const targets = pairs.filter(([word]) => new RegExp('\\b'+word+'s?\\b','i').test(draft)).length;
+  $('#feedbackDraft').textContent = words+' / 100–130 words · '+targets+'/8 target words · used to: '+(/\bused to\b/i.test(draft)?'found':'—')+' · would: '+(/\bwould\b|[’']d\s+\w/i.test(draft)?'possible match':'—');
+}
+document.querySelectorAll('textarea').forEach(field => {
+  const key = 'arya35-city-' + field.id;
+  try { field.value = localStorage.getItem(key) || ''; } catch {}
+  field.addEventListener('input', () => {
+    try { localStorage.setItem(key,field.value); } catch {}
+    if (field === essay) analyseEssay();
+  });
+});
+$('#plan').onclick = () => {
+  const parts = ['p1','p2','p3'].map(id => $('#'+id).value.trim()).filter(Boolean);
+  if (!parts.length) return;
+  essay.value = [essay.value.trim(),...parts].filter(Boolean).join('\n\n');
+  essay.dispatchEvent(new Event('input'));
+};
+analyseEssay();
+$('#dlBtn').onclick = () => {
+  const blob = new Blob([essay.value], { type: 'text/plain' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-neighborhood.txt'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#copyBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(essay.value); $('#copyBtn').textContent = 'Copied ✓'; }
+  catch (e) { essay.select(); $('#copyBtn').textContent = 'Press Ctrl+C'; }
+  setTimeout(() => $('#copyBtn').textContent = 'Copy text', 1500);
+};
+/* ---------- nav highlight ---------- */
+const links = [...document.querySelectorAll('#navLinks a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); }
+}), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('.sec').forEach(s => io.observe(s));
+updateScore();
+
+</script></body></html>
